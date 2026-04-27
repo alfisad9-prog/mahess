@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>still in love</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    font-family: 'Cormorant Garamond', serif;
+    background: url('foto biey 1.jpeg') no-repeat center/cover;
+    color: white;
+}
+html {
+    scroll-behavior: smooth;
+}
+
+/* OPENING iOS */
+.opening {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    animation: fadeOut 1.5s ease forwards;
+    animation-delay: 3s;
+    background: black;
+}
+
+.logo {
+    font-size: 2.5em;
+    color: white;
+    letter-spacing: 2px;
+    opacity: 0;
+    transform: scale(0.8);
+    animation: iosFade 2s ease forwards;
+}
+
+/* CANVAS */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+#rain { z-index: 4; }
+#glass { z-index: 5; }
+
+/* OVERLAY */
+.overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(8px);
+    background: rgba(0,0,0,0.7);
+    z-index: 2;
+}
+
+/* CINEMATIC BARS */
+.cinematic-bars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: 8;
+    pointer-events: none;
+}
+
+.bar {
+    position: absolute;
+    width: 100%;
+    height: 90px;
+    background: black;
+    transform: scaleY(0);
+    animation: barIn 2s forwards;
+}
+
+.top { top: 0; }
+.bottom { bottom: 0; }
+
+/* CONTENT (iOS glass) */
+.container {
+    position: relative;
+    z-index: 6;
+    text-align: center;
+    padding: 40px 25px;
+    margin: 40px auto;
+    max-width: 650px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    border-radius: 25px;
+    border: 1px solid rgba(255,255,255,0.15);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+}
+
+h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 2.8em;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(255,255,255,0.3);
+}
+
+/* TEXT */
+p {
+    font-size: 1.1em;
+    line-height: 1.9;
+    letter-spacing: 0.5px;
+}
+
+/* BUTTON iOS */
+.btn {
+    margin-top: 20px;
+    padding: 14px 30px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover { transform: scale(1.05); }
+.btn:active { transform: scale(0.95); }
+
+/* SLIDER */
+.slider { margin-top: 60px; overflow: hidden; }
+.slide-track {
+    display: flex;
+    width: calc(250px * 10);
+    animation: scroll 25s linear infinite;
+}
+.slide {
+    width: 220px;
+    height: 390px;
+    margin: 10px;
+    border-radius: 20px;
+    overflow: hidden;
+    filter: blur(1.5px);
+    transition: 0.4s;
+}
+.slide:hover {
+    filter: blur(0);
+    transform: scale(1.08);
+}
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ANIMASI */
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+@keyframes fadeOut {
+    to {opacity: 0; visibility: hidden;}
+}
+@keyframes iosFade {
+    0% {opacity: 0; transform: scale(0.7);}
+    50% {opacity: 1; transform: scale(1.05);}
+    100% {transform: scale(1);}
+}
+@keyframes scroll {
+    100% {transform: translateX(-50%);}
+}
+@keyframes barIn {
+    to {transform: scaleY(1);}
+}
+
+/* MUSIC BUTTON */
+.music-control {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="opening"><div class="logo">from mahess to u</div></div>
+
+<canvas id="rain"></canvas>
+<canvas id="glass"></canvas>
+
+<div class="overlay"></div>
+
+
+</div>
+
+<div class="container">
+    <h2>for u, audi</h2>
+
+    <p>
+     hallawww sayaangg akuu, audi.
+maauuu bilangg kee kamuu berapaaa bersyukurnyaaaa akuu bisaaa dapettt kamuuu, Aku bersyukur banget bisa milikin kamu, aku sayang sama kamu. i'm so grateful to have met you
+milikin kamu, bersyukur banget sayang banget sa
+ba da masalah atau mungkin esah, cerita ke aku aja a good listener aku pasti semangatin kamu, kalo ada salah sifat aku yang bikin kamu sedih bilang ke aku ya? Biar aku introspeksi diriku sendiri, biar aku bisa jadi yang terbaik buat kamu, i will try my best for u babe. u are the most beautiful woman in this world aku heran kok bisa ada bidadari nyasar ke bumi ya? pokoknya kamu cantikk banget hehe, i love u honeyy. inget ya sama perkataanku tadi oke? always be with me oke? Kalo kita ada masalah kita omongin baik baik ya? jangan saling diem, selesaikan secara baik2 jangan kayak anak kecil, kita kan udah besar gini jadi harus bisa selesaikan masalah secara dewasa dong, yakan? saling memaafkan juga. aku gak akan ninggalinnn kamuuu so aku gak akan pernah bosen sama kamu, aku selalu sayang sama kamu aku gak pernah ngerasa bosen sama kamu, aku sayang banget sama kamu.
+better don't leave me babe: (kalo aku bikin marah atau bikin sedih kamu, marahin aja gapapa biar aku sadar kesalahan aku oke??
+thanks for wanting to be my (hmm), i love u. you are my world 
+#for audi n from mahes
+    </p>
+
+    <button class="btn" onclick="scrollToKenangan()">the most beautiful woman</button>
+
+    <div class="slider" id="the most beautiful woman">
+        <div class="slide-track">
+            <div class="slide"><img src="foto biey 2.jpeg"></div>
+            <div class="slide"><img src="foto biey 3.jpeg"></div>
+            <div class="slide"><img src="foto biey 4.jpeg"></div>
+            <div class="slide"><img src="foto biey 5.jpeg"></div>
+            <div class="slide"><img src="foto biey 6.jpeg"></div>
+            <div class="slide"><img src="foto biey 2.jpeg"></div>
+            <div class="slide"><img src="foto biey 3.jpeg"></div>
+            <div class="slide"><img src="foto biey 4.jpeg"></div>
+            <div class="slide"><img src="foto biey 5.jpeg"></div>
+            <div class="slide"><img src="foto biey 6.jpeg"></div>
+        </div>
+    </div>
+</div>
+
+<audio id="music" loop>
+    <source src="shape of my heart.mp3">
+</audio>
+
+<div class="music-control">
+    <button class="btn" onclick="toggleMusic()">Play / Pause</button>
+</div>
+
+<script>
+// MUSIC
+document.body.addEventListener("click", () => {
+    let m = document.getElementById("music");
+    m.muted = false;
+    m.play().catch(()=>{});
+}, { once: true });
+
+function toggleMusic(){
+    let m = document.getElementById("music");
+    m.paused ? m.play() : m.pause();
+}
+
+// SCROLL
+function scrollToKenangan(){
+    document.getElementById("the most beautiful woman").scrollIntoView({behavior:"smooth"});
+}
+
+// RAIN
+const rain = document.getElementById("rain");
+const rtx = rain.getContext("2d");
+rain.width = innerWidth;
+rain.height = innerHeight;
+
+let drops = Array.from({length:200},()=>({
+    x: Math.random()*rain.width,
+    y: Math.random()*rain.height,
+    speed: Math.random()*5+5,
+    len: Math.random()*20+10
+}));
+
+function drawRain(){
+    rtx.clearRect(0,0,rain.width,rain.height);
+    rtx.strokeStyle="rgba(255,255,255,0.5)";
+    for(let d of drops){
+        rtx.beginPath();
+        rtx.moveTo(d.x,d.y);
+        rtx.lineTo(d.x,d.y+d.len);
+        rtx.stroke();
+        d.y+=d.speed;
+        if(d.y>rain.height){d.y=0; d.x=Math.random()*rain.width;}
+    }
+    requestAnimationFrame(drawRain);
+}
+drawRain();
+
+// GLASS
+const glass = document.getElementById("glass");
+const gtx = glass.getContext("2d");
+glass.width = innerWidth;
+glass.height = innerHeight;
+
+let droplets = Array.from({length:100},()=>({
+    x: Math.random()*glass.width,
+    y: Math.random()*glass.height,
+    r: Math.random()*3+2,
+    speed: Math.random()+0.5
+}));
+
+function drawGlass(){
+    gtx.clearRect(0,0,glass.width,glass.height);
+    for(let d of droplets){
+        gtx.beginPath();
+        gtx.arc(d.x,d.y,d.r,0,Math.PI*2);
+        gtx.fillStyle="rgba(255,255,255,0.2)";
+        gtx.fill();
+
+        gtx.beginPath();
+        gtx.arc(d.x-1,d.y-1,d.r/2,0,Math.PI*2);
+        gtx.fillStyle="rgba(255,255,255,0.4)";
+        gtx.fill();
+
+        d.y+=d.speed;
+
+        gtx.beginPath();
+        gtx.moveTo(d.x,d.y);
+        gtx.lineTo(d.x,d.y+d.r*4);
+        gtx.strokeStyle="rgba(255,255,255,0.1)";
+        gtx.stroke();
+
+        if(d.y>glass.height){d.y=0; d.x=Math.random()*glass.width;}
+    }
+    requestAnimationFrame(drawGlass);
+}
+drawGlass();
+window.addEventListener("resize", () => {
+    rain.width = innerWidth;
+    rain.height = innerHeight;
+    glass.width = innerWidth;
+    glass.height = innerHeight;
+});
+</script>
+
+</body>
+</html>
